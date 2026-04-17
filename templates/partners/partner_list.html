@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Партнёры компании</h1>
+        <p>Просмотр списка партнёров, скидок и переход к истории реализации продукции.</p>
+    </div>
+    <a class="button button--accent" href="{% url 'partners:add' %}">Добавить партнёра</a>
+</section>
+
+<section class="cards">
+    {% for partner in partners %}
+        <article class="card">
+            <div class="card__head">
+                <div>
+                    <p class="card__eyebrow">{{ partner.partner_type }}</p>
+                    <h2>{{ partner.partner_name }}</h2>
+                </div>
+                <span class="discount">Скидка {{ partner.discount_percent }}%</span>
+            </div>
+            <dl class="partner-meta">
+                <div>
+                    <dt>Директор</dt>
+                    <dd>{{ partner.director }}</dd>
+                </div>
+                <div>
+                    <dt>Телефон</dt>
+                    <dd>{{ partner.telephone_number }}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{{ partner.email }}</dd>
+                </div>
+                <div>
+                    <dt>Адрес</dt>
+                    <dd>{{ partner.legal_address }}</dd>
+                </div>
+                <div>
+                    <dt>ИНН</dt>
+                    <dd>{{ partner.inn }}</dd>
+                </div>
+                <div>
+                    <dt>Рейтинг</dt>
+                    <dd>{{ partner.rating }}</dd>
+                </div>
+                <div>
+                    <dt>Объём продаж</dt>
+                    <dd>{{ partner.total_sales }}</dd>
+                </div>
+            </dl>
+            <div class="card__actions">
+                <a class="button" href="{% url 'partners:edit' partner.id %}">Редактировать</a>
+                <a class="button button--ghost" href="{% url 'partners:history' partner.id %}">История продаж</a>
+            </div>
+        </article>
+    {% empty %}
+        <article class="empty-state">
+            <h2>Партнёры пока не добавлены</h2>
+            <p>Создайте первого партнёра, чтобы начать работу с подсистемой.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

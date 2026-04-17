@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title|default:"Мастер пол" }}</title>
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{% url 'partners:list' %}">
+                <img class="brand__logo" src="{% static 'images/master-pol.png' %}" alt="Логотип Мастер пол">
+                <div>
+                    <p class="brand__title">Мастер пол</p>
+                    <p class="brand__subtitle">Система учёта партнёров</p>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="{% url 'partners:list' %}">Партнёры</a>
+                <a class="button button--accent" href="{% url 'partners:add' %}">Добавить партнёра</a>
+            </nav>
+        </header>
+
+        {% if messages %}
+            <section class="messages">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

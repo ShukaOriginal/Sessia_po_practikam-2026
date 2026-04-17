@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>История реализации</h1>
+        <p>{{ partner.partner_name }} • текущая скидка {{ partner.discount_percent }}%</p>
+    </div>
+    <div class="inline-actions">
+        <a class="button button--ghost" href="{% url 'partners:edit' partner.id %}">Редактировать партнёра</a>
+        <a class="button button--ghost" href="{% url 'partners:list' %}">Назад</a>
+    </div>
+</section>
+
+<section class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Продукция</th>
+                <th>Тип</th>
+                <th>Количество</th>
+                <th>Дата продажи</th>
+                <th>Бренд</th>
+                <th>Место реализации</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in history %}
+                <tr>
+                    <td>{{ item.product.product_name }}</td>
+                    <td>{{ item.product.product_type.product_type }}</td>
+                    <td>{{ item.product_value }}</td>
+                    <td>{{ item.sale_date_display }}</td>
+                    <td>{{ item.brand_name|default:"—" }}</td>
+                    <td>{{ item.production|default:"—" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="table-empty">История реализации для этого партнёра пока отсутствует.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
